@@ -26,7 +26,7 @@
             border-radius: 24px;
             padding: 30px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
+            max-width: 95vw;
             width: 100%;
         }
 
@@ -45,6 +45,43 @@
             margin-bottom: 20px;
         }
 
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px 12px 0 0;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #d0d0d0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
         .status-bar {
             display: flex;
             justify-content: space-between;
@@ -53,6 +90,8 @@
             padding: 15px 20px;
             background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
             border-radius: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .player-indicator {
@@ -94,21 +133,50 @@
             font-size: 0.9rem;
         }
 
+        .board-wrapper {
+            overflow: auto;
+            max-height: 60vh;
+            margin-bottom: 20px;
+        }
+
         .pop-it-board {
-            display: flex;
+            display: inline-flex;
             flex-direction: column;
-            gap: 8px;
-            padding: 20px;
+            gap: 2px;
+            padding: 15px;
             background: linear-gradient(145deg, #e8d5f0, #d4c4e8);
             border-radius: 20px;
-            margin-bottom: 20px;
+            min-width: fit-content;
+        }
+
+        .pop-it-board.small-grid .bubble {
+            width: 50px;
+            height: 50px;
+        }
+
+        .pop-it-board.medium-grid .bubble {
+            width: 30px;
+            height: 30px;
+            font-size: 0.7rem;
+        }
+
+        .pop-it-board.large-grid .bubble {
+            width: 20px;
+            height: 20px;
+            font-size: 0.5rem;
+        }
+
+        .pop-it-board.xlarge-grid .bubble {
+            width: 15px;
+            height: 15px;
+            font-size: 0.4rem;
         }
 
         .row {
             display: flex;
             justify-content: center;
-            gap: 8px;
-            padding: 5px 10px;
+            gap: 2px;
+            padding: 2px 5px;
             border-radius: 30px;
             transition: background 0.3s ease;
         }
@@ -127,40 +195,41 @@
             border-radius: 50%;
             border: none;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
             position: relative;
             outline: none;
+            flex-shrink: 0;
         }
 
         .bubble.unpopped {
             background: linear-gradient(145deg, #ffffff, #e6e6e6);
             box-shadow:
-                inset -3px -3px 8px rgba(255, 255, 255, 0.9),
-                inset 3px 3px 8px rgba(0, 0, 0, 0.1),
-                0 4px 8px rgba(0, 0, 0, 0.15);
+                inset -2px -2px 5px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 5px rgba(0, 0, 0, 0.1),
+                0 3px 6px rgba(0, 0, 0, 0.15);
         }
 
         .bubble.unpopped:hover:not(.disabled) {
             transform: scale(1.1);
             box-shadow:
-                inset -3px -3px 8px rgba(255, 255, 255, 0.9),
-                inset 3px 3px 8px rgba(0, 0, 0, 0.1),
-                0 6px 12px rgba(0, 0, 0, 0.25);
+                inset -2px -2px 5px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 5px rgba(0, 0, 0, 0.1),
+                0 5px 10px rgba(0, 0, 0, 0.25);
         }
 
         .bubble.unpopped.selected {
             background: linear-gradient(145deg, #ffeb3b, #ffc107);
             transform: scale(0.95);
             box-shadow:
-                inset 3px 3px 8px rgba(0, 0, 0, 0.2),
+                inset 2px 2px 5px rgba(0, 0, 0, 0.2),
                 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .bubble.popped {
             background: linear-gradient(145deg, #b8a8c8, #a898b8);
             box-shadow:
-                inset 3px 3px 10px rgba(0, 0, 0, 0.3),
-                inset -2px -2px 5px rgba(255, 255, 255, 0.2);
+                inset 2px 2px 6px rgba(0, 0, 0, 0.3),
+                inset -1px -1px 3px rgba(255, 255, 255, 0.2);
             cursor: default;
             transform: scale(0.9);
         }
@@ -170,12 +239,35 @@
             cursor: not-allowed;
         }
 
-        .row-label {
-            position: absolute;
-            left: -30px;
-            font-weight: bold;
-            color: #7a6a8a;
-            font-size: 0.9rem;
+        .bubble.hidden {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Drawing mode styles */
+        .bubble.draw-mode {
+            cursor: crosshair;
+        }
+
+        .bubble.draw-included {
+            background: linear-gradient(145deg, #81c784, #66bb6a);
+            box-shadow:
+                inset -2px -2px 5px rgba(255, 255, 255, 0.5),
+                inset 2px 2px 5px rgba(0, 0, 0, 0.1),
+                0 3px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .bubble.draw-excluded {
+            background: linear-gradient(145deg, #e0e0e0, #bdbdbd);
+            box-shadow:
+                inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+            opacity: 0.4;
+        }
+
+        .bubble.draw-border {
+            background: linear-gradient(145deg, #ff7043, #f4511e);
+            box-shadow:
+                0 0 8px rgba(244, 81, 30, 0.6);
         }
 
         .controls {
@@ -237,6 +329,58 @@
             box-shadow: 0 6px 20px rgba(240, 147, 251, 0.5);
         }
 
+        .btn-draw {
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+        }
+
+        .btn-draw:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #78909c, #546e7a);
+            color: white;
+            box-shadow: 0 4px 15px rgba(120, 144, 156, 0.4);
+        }
+
+        .btn-clear:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(120, 144, 156, 0.5);
+        }
+
+        .btn-fill {
+            background: linear-gradient(135deg, #26a69a, #00897b);
+            color: white;
+            box-shadow: 0 4px 15px rgba(38, 166, 154, 0.4);
+        }
+
+        .btn-fill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(38, 166, 154, 0.5);
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #43a047, #2e7d32);
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 160, 71, 0.4);
+            font-size: 1.2rem;
+            padding: 15px 40px;
+        }
+
+        .btn-start:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 160, 71, 0.5);
+        }
+
+        .btn-start:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
         .message {
             text-align: center;
             padding: 15px;
@@ -260,6 +404,11 @@
         .message.loser {
             background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
             color: #c62828;
+        }
+
+        .message.draw-info {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            color: #e65100;
         }
 
         @keyframes celebrate {
@@ -355,13 +504,17 @@
             font-size: 0.9rem;
         }
 
-        .setting-group select {
+        .setting-group select, .setting-group input {
             padding: 8px 12px;
             border-radius: 8px;
             border: 2px solid #ddd;
             background: white;
             font-size: 0.9rem;
             cursor: pointer;
+        }
+
+        .setting-group input[type="number"] {
+            width: 70px;
         }
 
         .score-board {
@@ -393,16 +546,90 @@
             color: #4ecdc4;
         }
 
-        .pop-sound {
-            display: none;
+        /* Draw mode panel */
+        .draw-panel {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
         }
 
-        @media (max-width: 500px) {
-            .bubble {
-                width: 40px;
-                height: 40px;
-            }
+        .draw-panel h3 {
+            color: #f57c00;
+            margin-bottom: 15px;
+            text-align: center;
+        }
 
+        .draw-tools {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .tool-btn {
+            padding: 10px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .tool-btn.active {
+            border-color: #f57c00;
+            background: #fff3e0;
+            color: #f57c00;
+            font-weight: bold;
+        }
+
+        .tool-btn:hover {
+            border-color: #ffb74d;
+        }
+
+        .draw-instructions {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .shape-presets {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ffe0b2;
+        }
+
+        .preset-btn {
+            padding: 8px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover {
+            background: #f5f5f5;
+            border-color: #bbb;
+        }
+
+        .bubble-count {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #4a4a6a;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
             h1 {
                 font-size: 1.8rem;
             }
@@ -410,6 +637,16 @@
             .status-bar {
                 flex-direction: column;
                 gap: 10px;
+            }
+
+            .btn {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+
+            .settings {
+                flex-direction: column;
+                align-items: center;
             }
         }
     </style>
@@ -419,63 +656,166 @@
         <h1>🫧 Last Pop Loses</h1>
         <p class="subtitle">A Pop-It Strategy Game</p>
 
-        <div class="score-board">
-            <div class="score">
-                <div class="score-label">Player 1 Wins</div>
-                <div class="score-value player1" id="score1">0</div>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="simple">Simple Mode</button>
+            <button class="tab-btn" data-tab="advanced">Advanced Mode</button>
+        </div>
+
+        <!-- Simple Mode Tab -->
+        <div id="simpleTab" class="tab-content active">
+            <div class="score-board">
+                <div class="score">
+                    <div class="score-label">Player 1 Wins</div>
+                    <div class="score-value player1" id="score1">0</div>
+                </div>
+                <div class="score">
+                    <div class="score-label">Player 2 Wins</div>
+                    <div class="score-value player2" id="score2">0</div>
+                </div>
             </div>
-            <div class="score">
-                <div class="score-label">Player 2 Wins</div>
-                <div class="score-value player2" id="score2">0</div>
+
+            <div class="settings">
+                <div class="setting-group">
+                    <label>Rows:</label>
+                    <input type="number" id="rowInput" min="1" max="30" value="4">
+                </div>
+                <div class="setting-group">
+                    <label>Columns:</label>
+                    <input type="number" id="colInput" min="1" max="30" value="5">
+                </div>
+            </div>
+
+            <div class="status-bar">
+                <div class="player-indicator">
+                    <div class="player-dot" id="playerDot"></div>
+                    <span class="player-name" id="playerName">Player 1's Turn</span>
+                </div>
+                <span class="turn-info" id="turnInfo">Select bubbles in any row</span>
+            </div>
+
+            <div id="message" class="message info">
+                Click "Coin Toss" to decide who goes first, or just start playing!
+            </div>
+
+            <div class="board-wrapper">
+                <div class="pop-it-board" id="board"></div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-confirm" id="confirmBtn" disabled>
+                    Confirm Pop 🎯
+                </button>
+                <button class="btn btn-coin" id="coinBtn">
+                    Coin Toss 🪙
+                </button>
+                <button class="btn btn-reset" id="resetBtn">
+                    New Game 🔄
+                </button>
             </div>
         </div>
 
-        <div class="settings">
-            <div class="setting-group">
-                <label>Rows:</label>
-                <select id="rowSelect">
-                    <option value="3">3</option>
-                    <option value="4" selected>4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                </select>
+        <!-- Advanced Mode Tab -->
+        <div id="advancedTab" class="tab-content">
+            <div class="draw-panel">
+                <h3>🎨 Design Your Pop-It Board</h3>
+
+                <div class="settings">
+                    <div class="setting-group">
+                        <label>Canvas Rows:</label>
+                        <input type="number" id="advRowInput" min="3" max="30" value="10">
+                    </div>
+                    <div class="setting-group">
+                        <label>Canvas Columns:</label>
+                        <input type="number" id="advColInput" min="3" max="30" value="10">
+                    </div>
+                    <button class="btn btn-reset" id="updateCanvasBtn" style="padding: 8px 16px; font-size: 0.9rem;">
+                        Update Canvas
+                    </button>
+                </div>
+
+                <div class="draw-tools">
+                    <button class="tool-btn active" data-tool="add">✏️ Add Bubbles</button>
+                    <button class="tool-btn" data-tool="remove">🧹 Remove Bubbles</button>
+                    <button class="tool-btn" data-tool="border">🔲 Draw Border</button>
+                </div>
+
+                <div class="shape-presets">
+                    <span style="color: #888; font-size: 0.85rem;">Presets:</span>
+                    <button class="preset-btn" data-shape="rectangle">Rectangle</button>
+                    <button class="preset-btn" data-shape="diamond">Diamond</button>
+                    <button class="preset-btn" data-shape="triangle">Triangle</button>
+                    <button class="preset-btn" data-shape="heart">Heart</button>
+                    <button class="preset-btn" data-shape="circle">Circle</button>
+                    <button class="preset-btn" data-shape="star">Star</button>
+                </div>
+
+                <div class="draw-instructions" id="drawInstructions">
+                    Click or drag to add bubbles. Draw a border and bubbles inside will be included.
+                </div>
             </div>
-            <div class="setting-group">
-                <label>Bubbles per row:</label>
-                <select id="colSelect">
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5" selected>5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                </select>
+
+            <div class="bubble-count" id="bubbleCount">Bubbles: 0</div>
+
+            <div class="board-wrapper">
+                <div class="pop-it-board" id="advBoard"></div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-fill" id="fillInsideBtn">
+                    Fill Inside Border 🪣
+                </button>
+                <button class="btn btn-clear" id="clearDrawBtn">
+                    Clear All 🗑️
+                </button>
+                <button class="btn btn-start" id="startGameBtn" disabled>
+                    Start Game! 🎮
+                </button>
             </div>
         </div>
 
-        <div class="status-bar">
-            <div class="player-indicator">
-                <div class="player-dot" id="playerDot"></div>
-                <span class="player-name" id="playerName">Player 1's Turn</span>
+        <!-- Game Mode (after starting from advanced) -->
+        <div id="gameTab" class="tab-content">
+            <div class="score-board">
+                <div class="score">
+                    <div class="score-label">Player 1 Wins</div>
+                    <div class="score-value player1" id="score1Game">0</div>
+                </div>
+                <div class="score">
+                    <div class="score-label">Player 2 Wins</div>
+                    <div class="score-value player2" id="score2Game">0</div>
+                </div>
             </div>
-            <span class="turn-info" id="turnInfo">Select bubbles in any row</span>
-        </div>
 
-        <div id="message" class="message info">
-            Click "Coin Toss" to decide who goes first, or just start playing!
-        </div>
+            <div class="status-bar">
+                <div class="player-indicator">
+                    <div class="player-dot" id="playerDotGame"></div>
+                    <span class="player-name" id="playerNameGame">Player 1's Turn</span>
+                </div>
+                <span class="turn-info" id="turnInfoGame">Select bubbles in any row</span>
+            </div>
 
-        <div class="pop-it-board" id="board"></div>
+            <div id="messageGame" class="message info">
+                Select bubbles to pop!
+            </div>
 
-        <div class="controls">
-            <button class="btn btn-confirm" id="confirmBtn" disabled>
-                Confirm Pop 🎯
-            </button>
-            <button class="btn btn-coin" id="coinBtn">
-                Coin Toss 🪙
-            </button>
-            <button class="btn btn-reset" id="resetBtn">
-                New Game 🔄
-            </button>
+            <div class="board-wrapper">
+                <div class="pop-it-board" id="gameBoard"></div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-confirm" id="confirmBtnGame" disabled>
+                    Confirm Pop 🎯
+                </button>
+                <button class="btn btn-coin" id="coinBtnGame">
+                    Coin Toss 🪙
+                </button>
+                <button class="btn btn-reset" id="backToDrawBtn">
+                    Back to Design 🎨
+                </button>
+                <button class="btn btn-reset" id="replayBtn">
+                    Replay Shape 🔄
+                </button>
+            </div>
         </div>
 
         <div class="rules">
@@ -496,7 +836,7 @@
     </div>
 
     <script>
-        // Game State
+        // ==================== SIMPLE MODE ====================
         let rows = 4;
         let cols = 5;
         let board = [];
@@ -506,7 +846,7 @@
         let gameOver = false;
         let scores = { player1: 0, player2: 0 };
 
-        // DOM Elements
+        // DOM Elements - Simple Mode
         const boardEl = document.getElementById('board');
         const messageEl = document.getElementById('message');
         const playerNameEl = document.getElementById('playerName');
@@ -517,8 +857,8 @@
         const coinBtn = document.getElementById('coinBtn');
         const coinOverlay = document.getElementById('coinOverlay');
         const coinEl = document.getElementById('coin');
-        const rowSelect = document.getElementById('rowSelect');
-        const colSelect = document.getElementById('colSelect');
+        const rowInput = document.getElementById('rowInput');
+        const colInput = document.getElementById('colInput');
         const score1El = document.getElementById('score1');
         const score2El = document.getElementById('score2');
 
@@ -546,15 +886,25 @@
             oscillator.stop(audioCtx.currentTime + 0.1);
         }
 
+        function getGridClass(r, c) {
+            const total = r * c;
+            if (total <= 49) return 'small-grid';
+            if (total <= 150) return 'medium-grid';
+            if (total <= 400) return 'large-grid';
+            return 'xlarge-grid';
+        }
+
         function initGame() {
-            rows = parseInt(rowSelect.value);
-            cols = parseInt(colSelect.value);
+            rows = Math.min(30, Math.max(1, parseInt(rowInput.value) || 4));
+            cols = Math.min(30, Math.max(1, parseInt(colInput.value) || 5));
+            rowInput.value = rows;
+            colInput.value = cols;
+
             board = [];
             selectedBubbles = [];
             selectedRow = null;
             gameOver = false;
 
-            // Create board state (true = unpopped, false = popped)
             for (let i = 0; i < rows; i++) {
                 board.push(new Array(cols).fill(true));
             }
@@ -567,13 +917,13 @@
 
         function renderBoard() {
             boardEl.innerHTML = '';
+            boardEl.className = 'pop-it-board ' + getGridClass(rows, cols);
 
             for (let r = 0; r < rows; r++) {
                 const rowEl = document.createElement('div');
                 rowEl.className = 'row';
                 rowEl.dataset.row = r;
 
-                // Check if this row is locked (has no unpopped bubbles or is not the selected row)
                 const hasUnpopped = board[r].some(b => b);
                 if (selectedRow !== null && selectedRow !== r && hasUnpopped) {
                     rowEl.classList.add('locked');
@@ -591,12 +941,10 @@
                     if (board[r][c]) {
                         bubble.classList.add('unpopped');
 
-                        // Check if this bubble is selected
                         if (selectedBubbles.some(b => b.row === r && b.col === c)) {
                             bubble.classList.add('selected');
                         }
 
-                        // Check if this bubble should be disabled
                         if (selectedRow !== null && selectedRow !== r) {
                             bubble.classList.add('disabled');
                         }
@@ -619,22 +967,19 @@
             if (gameOver) return;
             if (!board[row][col]) return;
 
-            // Check if we can select from this row
             if (selectedRow !== null && selectedRow !== row) {
-                showTempMessage("You must stay in the same row!", "info");
+                showTempMessage("You must stay in the same row!", "info", messageEl);
                 return;
             }
 
             const index = selectedBubbles.findIndex(b => b.row === row && b.col === col);
 
             if (index > -1) {
-                // Deselect
                 selectedBubbles.splice(index, 1);
                 if (selectedBubbles.length === 0) {
                     selectedRow = null;
                 }
             } else {
-                // Select
                 selectedBubbles.push({ row, col });
                 selectedRow = row;
             }
@@ -646,17 +991,14 @@
         function confirmPop() {
             if (selectedBubbles.length === 0 || gameOver) return;
 
-            // Pop selected bubbles
             selectedBubbles.forEach(({ row, col }) => {
                 board[row][col] = false;
                 playPopSound();
             });
 
-            // Check for game over
             const remaining = countRemaining();
 
             if (remaining === 0) {
-                // Current player popped the last bubble - they lose!
                 gameOver = true;
                 const winner = currentPlayer === 1 ? 2 : 1;
                 const loser = currentPlayer;
@@ -670,7 +1012,6 @@
                 messageEl.innerHTML = `🎉 ${getPlayerName(winner)} WINS! 🎉<br><small>${getPlayerName(loser)} popped the last bubble!</small>`;
                 turnInfoEl.textContent = "Game Over!";
             } else if (remaining === 1) {
-                // Next player will be forced to pop the last one
                 switchPlayer();
                 messageEl.className = 'message loser';
                 messageEl.textContent = `⚠️ Only 1 bubble left! ${getPlayerName(currentPlayer)} must pop it...`;
@@ -719,22 +1060,22 @@
             score2El.textContent = scores.player2;
         }
 
-        function showTempMessage(text, type) {
-            const oldText = messageEl.textContent;
-            const oldClass = messageEl.className;
+        function showTempMessage(text, type, el) {
+            const oldText = el.textContent;
+            const oldClass = el.className;
 
-            messageEl.className = `message ${type}`;
-            messageEl.textContent = text;
+            el.className = `message ${type}`;
+            el.textContent = text;
 
             setTimeout(() => {
                 if (!gameOver) {
-                    messageEl.className = oldClass;
-                    messageEl.textContent = oldText;
+                    el.className = oldClass;
+                    el.textContent = oldText;
                 }
             }, 1500);
         }
 
-        function coinToss() {
+        function coinToss(callback) {
             coinOverlay.classList.add('active');
             coinEl.classList.add('flipping');
 
@@ -747,31 +1088,566 @@
                     coinEl.classList.remove('flipping');
                     coinEl.textContent = '🪙';
 
-                    initGame();
-                    messageEl.className = 'message info';
-                    messageEl.textContent = `🪙 Coin says ${getPlayerName(currentPlayer)} goes first!`;
+                    if (callback) callback();
                 }, 1000);
             }, 1500);
         }
 
-        // Event Listeners
+        // Event Listeners - Simple Mode
         confirmBtn.addEventListener('click', confirmPop);
         resetBtn.addEventListener('click', initGame);
-        coinBtn.addEventListener('click', coinToss);
-        rowSelect.addEventListener('change', initGame);
-        colSelect.addEventListener('change', initGame);
+        coinBtn.addEventListener('click', () => {
+            coinToss(() => {
+                initGame();
+                messageEl.className = 'message info';
+                messageEl.textContent = `🪙 Coin says ${getPlayerName(currentPlayer)} goes first!`;
+            });
+        });
+
+        rowInput.addEventListener('change', initGame);
+        colInput.addEventListener('change', initGame);
+
+        // ==================== ADVANCED MODE ====================
+        let advRows = 10;
+        let advCols = 10;
+        let drawBoard = []; // 0 = empty, 1 = included, 2 = border
+        let currentTool = 'add';
+        let isDrawing = false;
+        let customBoard = [];
+        let gameScores = { player1: 0, player2: 0 };
+
+        // DOM Elements - Advanced Mode
+        const advBoardEl = document.getElementById('advBoard');
+        const advRowInput = document.getElementById('advRowInput');
+        const advColInput = document.getElementById('advColInput');
+        const updateCanvasBtn = document.getElementById('updateCanvasBtn');
+        const bubbleCountEl = document.getElementById('bubbleCount');
+        const fillInsideBtn = document.getElementById('fillInsideBtn');
+        const clearDrawBtn = document.getElementById('clearDrawBtn');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const drawInstructions = document.getElementById('drawInstructions');
+
+        // DOM Elements - Game Mode
+        const gameBoardEl = document.getElementById('gameBoard');
+        const messageGameEl = document.getElementById('messageGame');
+        const playerNameGameEl = document.getElementById('playerNameGame');
+        const playerDotGameEl = document.getElementById('playerDotGame');
+        const turnInfoGameEl = document.getElementById('turnInfoGame');
+        const confirmBtnGame = document.getElementById('confirmBtnGame');
+        const coinBtnGame = document.getElementById('coinBtnGame');
+        const backToDrawBtn = document.getElementById('backToDrawBtn');
+        const replayBtn = document.getElementById('replayBtn');
+        const score1GameEl = document.getElementById('score1Game');
+        const score2GameEl = document.getElementById('score2Game');
+
+        // Game state for custom game
+        let customGameBoard = [];
+        let customSelectedBubbles = [];
+        let customSelectedRow = null;
+        let customGameOver = false;
+        let customCurrentPlayer = 1;
+
+        function initDrawBoard() {
+            advRows = Math.min(30, Math.max(3, parseInt(advRowInput.value) || 10));
+            advCols = Math.min(30, Math.max(3, parseInt(advColInput.value) || 10));
+            advRowInput.value = advRows;
+            advColInput.value = advCols;
+
+            drawBoard = [];
+            for (let i = 0; i < advRows; i++) {
+                drawBoard.push(new Array(advCols).fill(0));
+            }
+
+            renderDrawBoard();
+            updateBubbleCount();
+        }
+
+        function renderDrawBoard() {
+            advBoardEl.innerHTML = '';
+            advBoardEl.className = 'pop-it-board ' + getGridClass(advRows, advCols);
+
+            for (let r = 0; r < advRows; r++) {
+                const rowEl = document.createElement('div');
+                rowEl.className = 'row';
+
+                for (let c = 0; c < advCols; c++) {
+                    const bubble = document.createElement('button');
+                    bubble.className = 'bubble draw-mode';
+                    bubble.dataset.row = r;
+                    bubble.dataset.col = c;
+
+                    if (drawBoard[r][c] === 0) {
+                        bubble.classList.add('draw-excluded');
+                    } else if (drawBoard[r][c] === 1) {
+                        bubble.classList.add('draw-included');
+                    } else if (drawBoard[r][c] === 2) {
+                        bubble.classList.add('draw-border');
+                    }
+
+                    bubble.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        isDrawing = true;
+                        applyTool(r, c);
+                    });
+
+                    bubble.addEventListener('mouseenter', () => {
+                        if (isDrawing) applyTool(r, c);
+                    });
+
+                    bubble.addEventListener('touchstart', (e) => {
+                        e.preventDefault();
+                        isDrawing = true;
+                        applyTool(r, c);
+                    });
+
+                    bubble.addEventListener('touchmove', (e) => {
+                        e.preventDefault();
+                        const touch = e.touches[0];
+                        const element = document.elementFromPoint(touch.clientX, touch.clientY);
+                        if (element && element.dataset.row !== undefined) {
+                            applyTool(parseInt(element.dataset.row), parseInt(element.dataset.col));
+                        }
+                    });
+
+                    rowEl.appendChild(bubble);
+                }
+
+                advBoardEl.appendChild(rowEl);
+            }
+        }
+
+        function applyTool(r, c) {
+            if (currentTool === 'add') {
+                drawBoard[r][c] = 1;
+            } else if (currentTool === 'remove') {
+                drawBoard[r][c] = 0;
+            } else if (currentTool === 'border') {
+                drawBoard[r][c] = 2;
+            }
+
+            renderDrawBoard();
+            updateBubbleCount();
+        }
+
+        function updateBubbleCount() {
+            const count = drawBoard.flat().filter(b => b === 1 || b === 2).length;
+            bubbleCountEl.textContent = `Bubbles: ${count}`;
+            startGameBtn.disabled = count < 1;
+        }
+
+        function fillInsideBorder() {
+            // Find all border cells
+            const borderCells = [];
+            for (let r = 0; r < advRows; r++) {
+                for (let c = 0; c < advCols; c++) {
+                    if (drawBoard[r][c] === 2) {
+                        borderCells.push({ r, c });
+                    }
+                }
+            }
+
+            if (borderCells.length < 3) {
+                alert('Draw a border first (at least 3 border cells)!');
+                return;
+            }
+
+            // Use flood fill from outside to mark exterior
+            const visited = [];
+            for (let i = 0; i < advRows; i++) {
+                visited.push(new Array(advCols).fill(false));
+            }
+
+            // BFS from all edge cells that are not border
+            const queue = [];
+
+            // Add all edge cells to queue
+            for (let r = 0; r < advRows; r++) {
+                if (drawBoard[r][0] !== 2) queue.push({ r, c: 0 });
+                if (drawBoard[r][advCols - 1] !== 2) queue.push({ r, c: advCols - 1 });
+            }
+            for (let c = 0; c < advCols; c++) {
+                if (drawBoard[0][c] !== 2) queue.push({ r: 0, c });
+                if (drawBoard[advRows - 1][c] !== 2) queue.push({ r: advRows - 1, c });
+            }
+
+            // BFS to mark all exterior cells
+            while (queue.length > 0) {
+                const { r, c } = queue.shift();
+
+                if (r < 0 || r >= advRows || c < 0 || c >= advCols) continue;
+                if (visited[r][c]) continue;
+                if (drawBoard[r][c] === 2) continue; // Border blocks
+
+                visited[r][c] = true;
+
+                queue.push({ r: r - 1, c });
+                queue.push({ r: r + 1, c });
+                queue.push({ r, c: c - 1 });
+                queue.push({ r, c: c + 1 });
+            }
+
+            // Fill all unvisited non-border cells
+            for (let r = 0; r < advRows; r++) {
+                for (let c = 0; c < advCols; c++) {
+                    if (!visited[r][c] && drawBoard[r][c] !== 2) {
+                        drawBoard[r][c] = 1;
+                    }
+                }
+            }
+
+            // Also make border cells into included cells
+            for (let r = 0; r < advRows; r++) {
+                for (let c = 0; c < advCols; c++) {
+                    if (drawBoard[r][c] === 2) {
+                        drawBoard[r][c] = 1;
+                    }
+                }
+            }
+
+            renderDrawBoard();
+            updateBubbleCount();
+        }
+
+        function clearDrawBoard() {
+            for (let r = 0; r < advRows; r++) {
+                for (let c = 0; c < advCols; c++) {
+                    drawBoard[r][c] = 0;
+                }
+            }
+            renderDrawBoard();
+            updateBubbleCount();
+        }
+
+        function applyPreset(shape) {
+            clearDrawBoard();
+
+            const centerR = Math.floor(advRows / 2);
+            const centerC = Math.floor(advCols / 2);
+            const radius = Math.min(centerR, centerC) - 1;
+
+            switch (shape) {
+                case 'rectangle':
+                    for (let r = 1; r < advRows - 1; r++) {
+                        for (let c = 1; c < advCols - 1; c++) {
+                            drawBoard[r][c] = 1;
+                        }
+                    }
+                    break;
+
+                case 'diamond':
+                    for (let r = 0; r < advRows; r++) {
+                        for (let c = 0; c < advCols; c++) {
+                            const distR = Math.abs(r - centerR);
+                            const distC = Math.abs(c - centerC);
+                            if (distR + distC <= radius) {
+                                drawBoard[r][c] = 1;
+                            }
+                        }
+                    }
+                    break;
+
+                case 'triangle':
+                    for (let r = 0; r < advRows; r++) {
+                        const width = Math.floor((r / advRows) * advCols);
+                        const start = Math.floor((advCols - width) / 2);
+                        for (let c = start; c < start + width; c++) {
+                            if (c >= 0 && c < advCols) {
+                                drawBoard[r][c] = 1;
+                            }
+                        }
+                    }
+                    break;
+
+                case 'heart':
+                    for (let r = 0; r < advRows; r++) {
+                        for (let c = 0; c < advCols; c++) {
+                            const x = (c - centerC) / (advCols / 4);
+                            const y = (centerR - r) / (advRows / 4);
+                            const heart = Math.pow(x * x + y * y - 1, 3) - x * x * y * y * y;
+                            if (heart <= 0) {
+                                drawBoard[r][c] = 1;
+                            }
+                        }
+                    }
+                    break;
+
+                case 'circle':
+                    for (let r = 0; r < advRows; r++) {
+                        for (let c = 0; c < advCols; c++) {
+                            const distR = (r - centerR) / (advRows / 2);
+                            const distC = (c - centerC) / (advCols / 2);
+                            if (distR * distR + distC * distC <= 0.8) {
+                                drawBoard[r][c] = 1;
+                            }
+                        }
+                    }
+                    break;
+
+                case 'star':
+                    for (let r = 0; r < advRows; r++) {
+                        for (let c = 0; c < advCols; c++) {
+                            const x = (c - centerC) / (advCols / 2);
+                            const y = (r - centerR) / (advRows / 2);
+                            const angle = Math.atan2(y, x);
+                            const dist = Math.sqrt(x * x + y * y);
+                            const starRadius = 0.3 + 0.5 * Math.pow(Math.cos(5 * angle), 2);
+                            if (dist <= starRadius) {
+                                drawBoard[r][c] = 1;
+                            }
+                        }
+                    }
+                    break;
+            }
+
+            renderDrawBoard();
+            updateBubbleCount();
+        }
+
+        function startCustomGame() {
+            // Build the custom board from draw state
+            customBoard = [];
+            for (let r = 0; r < advRows; r++) {
+                const row = [];
+                for (let c = 0; c < advCols; c++) {
+                    row.push(drawBoard[r][c] === 1 || drawBoard[r][c] === 2);
+                }
+                customBoard.push(row);
+            }
+
+            initCustomGame();
+
+            // Switch to game tab
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById('gameTab').classList.add('active');
+        }
+
+        function initCustomGame() {
+            customGameBoard = customBoard.map(row => [...row]);
+            customSelectedBubbles = [];
+            customSelectedRow = null;
+            customGameOver = false;
+            customCurrentPlayer = 1;
+
+            renderCustomGameBoard();
+            updateCustomGameUI();
+            messageGameEl.className = 'message info';
+            messageGameEl.textContent = `${getPlayerName(customCurrentPlayer)}, select bubbles in any row!`;
+        }
+
+        function renderCustomGameBoard() {
+            gameBoardEl.innerHTML = '';
+            gameBoardEl.className = 'pop-it-board ' + getGridClass(advRows, advCols);
+
+            for (let r = 0; r < advRows; r++) {
+                const rowEl = document.createElement('div');
+                rowEl.className = 'row';
+
+                // Check if row has any visible bubbles
+                const hasUnpopped = customGameBoard[r].some(b => b);
+
+                if (customSelectedRow !== null && customSelectedRow !== r && hasUnpopped) {
+                    rowEl.classList.add('locked');
+                }
+                if (customSelectedRow === r) {
+                    rowEl.classList.add('highlight');
+                }
+
+                for (let c = 0; c < advCols; c++) {
+                    const bubble = document.createElement('button');
+                    bubble.className = 'bubble';
+                    bubble.dataset.row = r;
+                    bubble.dataset.col = c;
+
+                    // Check original board to see if this cell was ever included
+                    const wasIncluded = customBoard[r][c];
+
+                    if (!wasIncluded) {
+                        bubble.classList.add('hidden');
+                    } else if (customGameBoard[r][c]) {
+                        bubble.classList.add('unpopped');
+
+                        if (customSelectedBubbles.some(b => b.row === r && b.col === c)) {
+                            bubble.classList.add('selected');
+                        }
+
+                        if (customSelectedRow !== null && customSelectedRow !== r) {
+                            bubble.classList.add('disabled');
+                        }
+
+                        if (!customGameOver) {
+                            bubble.addEventListener('click', () => toggleCustomBubble(r, c));
+                        }
+                    } else {
+                        bubble.classList.add('popped');
+                    }
+
+                    rowEl.appendChild(bubble);
+                }
+
+                gameBoardEl.appendChild(rowEl);
+            }
+        }
+
+        function toggleCustomBubble(row, col) {
+            if (customGameOver) return;
+            if (!customGameBoard[row][col]) return;
+
+            if (customSelectedRow !== null && customSelectedRow !== row) {
+                showTempMessage("You must stay in the same row!", "info", messageGameEl);
+                return;
+            }
+
+            const index = customSelectedBubbles.findIndex(b => b.row === row && b.col === col);
+
+            if (index > -1) {
+                customSelectedBubbles.splice(index, 1);
+                if (customSelectedBubbles.length === 0) {
+                    customSelectedRow = null;
+                }
+            } else {
+                customSelectedBubbles.push({ row, col });
+                customSelectedRow = row;
+            }
+
+            renderCustomGameBoard();
+            updateCustomGameUI();
+        }
+
+        function confirmCustomPop() {
+            if (customSelectedBubbles.length === 0 || customGameOver) return;
+
+            customSelectedBubbles.forEach(({ row, col }) => {
+                customGameBoard[row][col] = false;
+                playPopSound();
+            });
+
+            const remaining = customGameBoard.flat().filter(b => b).length;
+
+            if (remaining === 0) {
+                customGameOver = true;
+                const winner = customCurrentPlayer === 1 ? 2 : 1;
+                const loser = customCurrentPlayer;
+
+                if (winner === 1) gameScores.player1++;
+                else gameScores.player2++;
+
+                updateGameScores();
+
+                messageGameEl.className = 'message winner';
+                messageGameEl.innerHTML = `🎉 ${getPlayerName(winner)} WINS! 🎉<br><small>${getPlayerName(loser)} popped the last bubble!</small>`;
+                turnInfoGameEl.textContent = "Game Over!";
+            } else if (remaining === 1) {
+                customCurrentPlayer = customCurrentPlayer === 1 ? 2 : 1;
+                messageGameEl.className = 'message loser';
+                messageGameEl.textContent = `⚠️ Only 1 bubble left! ${getPlayerName(customCurrentPlayer)} must pop it...`;
+            } else {
+                customCurrentPlayer = customCurrentPlayer === 1 ? 2 : 1;
+                messageGameEl.className = 'message info';
+                messageGameEl.textContent = `${getPlayerName(customCurrentPlayer)}, your turn! ${remaining} bubbles left.`;
+            }
+
+            customSelectedBubbles = [];
+            customSelectedRow = null;
+            renderCustomGameBoard();
+            updateCustomGameUI();
+        }
+
+        function updateCustomGameUI() {
+            playerNameGameEl.textContent = `${getPlayerName(customCurrentPlayer)}'s Turn`;
+            playerDotGameEl.className = `player-dot player${customCurrentPlayer}`;
+
+            if (customGameOver) {
+                turnInfoGameEl.textContent = "Game Over!";
+                confirmBtnGame.disabled = true;
+            } else if (customSelectedBubbles.length > 0) {
+                turnInfoGameEl.textContent = `${customSelectedBubbles.length} bubble(s) selected in Row ${customSelectedRow + 1}`;
+                confirmBtnGame.disabled = false;
+            } else {
+                turnInfoGameEl.textContent = "Select bubbles in any row";
+                confirmBtnGame.disabled = true;
+            }
+        }
+
+        function updateGameScores() {
+            score1GameEl.textContent = gameScores.player1;
+            score2GameEl.textContent = gameScores.player2;
+        }
+
+        // Event Listeners - Advanced Mode
+        document.addEventListener('mouseup', () => isDrawing = false);
+        document.addEventListener('touchend', () => isDrawing = false);
+
+        updateCanvasBtn.addEventListener('click', initDrawBoard);
+        fillInsideBtn.addEventListener('click', fillInsideBorder);
+        clearDrawBtn.addEventListener('click', clearDrawBoard);
+        startGameBtn.addEventListener('click', startCustomGame);
+
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentTool = btn.dataset.tool;
+
+                const instructions = {
+                    'add': 'Click or drag to add bubbles.',
+                    'remove': 'Click or drag to remove bubbles.',
+                    'border': 'Draw a border, then click "Fill Inside Border" to fill the shape.'
+                };
+                drawInstructions.textContent = instructions[currentTool];
+            });
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyPreset(btn.dataset.shape));
+        });
+
+        // Event Listeners - Game Mode
+        confirmBtnGame.addEventListener('click', confirmCustomPop);
+        coinBtnGame.addEventListener('click', () => {
+            coinToss(() => {
+                initCustomGame();
+                messageGameEl.className = 'message info';
+                messageGameEl.textContent = `🪙 Coin says ${getPlayerName(customCurrentPlayer)} goes first!`;
+            });
+        });
+
+        replayBtn.addEventListener('click', initCustomGame);
+
+        backToDrawBtn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-tab="advanced"]').classList.add('active');
+            document.getElementById('advancedTab').classList.add('active');
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+
+                btn.classList.add('active');
+                document.getElementById(tabId + 'Tab').classList.add('active');
+            });
+        });
 
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !confirmBtn.disabled) {
-                confirmPop();
-            } else if (e.key === 'r' || e.key === 'R') {
-                initGame();
+            if (e.key === 'Enter') {
+                if (!confirmBtn.disabled && document.getElementById('simpleTab').classList.contains('active')) {
+                    confirmPop();
+                } else if (!confirmBtnGame.disabled && document.getElementById('gameTab').classList.contains('active')) {
+                    confirmCustomPop();
+                }
             }
         });
 
-        // Initialize
+        // Initialize both modes
         initGame();
+        initDrawBoard();
     </script>
 </body>
 </html>
