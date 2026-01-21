@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Pop Loses - Pop-It Strategy Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a4a6a;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            border-radius: 12px;
+        }
+
+        .player-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .player-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        .player-dot.player1 {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        }
+
+        .player-dot.player2 {
+            background: linear-gradient(135deg, #4ecdc4, #3db9b1);
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .player-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #4a4a6a;
+        }
+
+        .turn-info {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .pop-it-board {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 20px;
+            background: linear-gradient(145deg, #e8d5f0, #d4c4e8);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 5px 10px;
+            border-radius: 30px;
+            transition: background 0.3s ease;
+        }
+
+        .row.highlight {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .row.locked {
+            background: rgba(200, 200, 200, 0.3);
+        }
+
+        .bubble {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            outline: none;
+        }
+
+        .bubble.unpopped {
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            box-shadow:
+                inset -3px -3px 8px rgba(255, 255, 255, 0.9),
+                inset 3px 3px 8px rgba(0, 0, 0, 0.1),
+                0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .bubble.unpopped:hover:not(.disabled) {
+            transform: scale(1.1);
+            box-shadow:
+                inset -3px -3px 8px rgba(255, 255, 255, 0.9),
+                inset 3px 3px 8px rgba(0, 0, 0, 0.1),
+                0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .bubble.unpopped.selected {
+            background: linear-gradient(145deg, #ffeb3b, #ffc107);
+            transform: scale(0.95);
+            box-shadow:
+                inset 3px 3px 8px rgba(0, 0, 0, 0.2),
+                0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .bubble.popped {
+            background: linear-gradient(145deg, #b8a8c8, #a898b8);
+            box-shadow:
+                inset 3px 3px 10px rgba(0, 0, 0, 0.3),
+                inset -2px -2px 5px rgba(255, 255, 255, 0.2);
+            cursor: default;
+            transform: scale(0.9);
+        }
+
+        .bubble.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .row-label {
+            position: absolute;
+            left: -30px;
+            font-weight: bold;
+            color: #7a6a8a;
+            font-size: 0.9rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            color: white;
+            box-shadow: 0 4px 15px rgba(86, 171, 47, 0.4);
+        }
+
+        .btn-confirm:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(86, 171, 47, 0.5);
+        }
+
+        .btn-confirm:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-coin {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-coin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(240, 147, 251, 0.5);
+        }
+
+        .message {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .message.info {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            color: #00796b;
+        }
+
+        .message.winner {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            color: #2e7d32;
+            font-size: 1.3rem;
+            animation: celebrate 0.5s ease;
+        }
+
+        .message.loser {
+            background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+            color: #c62828;
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .rules {
+            background: linear-gradient(135deg, #f5f7fa, #e8ecf0);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .rules h3 {
+            color: #4a4a6a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rules ul {
+            color: #666;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        .rules li {
+            margin-bottom: 5px;
+        }
+
+        .coin-flip-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .coin-flip-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .coin {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ffb700);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: none;
+        }
+
+        .coin.flipping {
+            animation: coinFlip 1.5s ease-out;
+        }
+
+        @keyframes coinFlip {
+            0% { transform: rotateY(0deg) scale(1); }
+            50% { transform: rotateY(1800deg) scale(1.5); }
+            100% { transform: rotateY(3600deg) scale(1); }
+        }
+
+        .settings {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .setting-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .setting-group label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .setting-group select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .score-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .score-value.player1 {
+            color: #ff6b6b;
+        }
+
+        .score-value.player2 {
+            color: #4ecdc4;
+        }
+
+        .pop-sound {
+            display: none;
+        }
+
+        @media (max-width: 500px) {
+            .bubble {
+                width: 40px;
+                height: 40px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .status-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🫧 Last Pop Loses</h1>
+        <p class="subtitle">A Pop-It Strategy Game</p>
+
+        <div class="score-board">
+            <div class="score">
+                <div class="score-label">Player 1 Wins</div>
+                <div class="score-value player1" id="score1">0</div>
+            </div>
+            <div class="score">
+                <div class="score-label">Player 2 Wins</div>
+                <div class="score-value player2" id="score2">0</div>
+            </div>
+        </div>
+
+        <div class="settings">
+            <div class="setting-group">
+                <label>Rows:</label>
+                <select id="rowSelect">
+                    <option value="3">3</option>
+                    <option value="4" selected>4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>Bubbles per row:</label>
+                <select id="colSelect">
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5" selected>5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="player-indicator">
+                <div class="player-dot" id="playerDot"></div>
+                <span class="player-name" id="playerName">Player 1's Turn</span>
+            </div>
+            <span class="turn-info" id="turnInfo">Select bubbles in any row</span>
+        </div>
+
+        <div id="message" class="message info">
+            Click "Coin Toss" to decide who goes first, or just start playing!
+        </div>
+
+        <div class="pop-it-board" id="board"></div>
+
+        <div class="controls">
+            <button class="btn btn-confirm" id="confirmBtn" disabled>
+                Confirm Pop 🎯
+            </button>
+            <button class="btn btn-coin" id="coinBtn">
+                Coin Toss 🪙
+            </button>
+            <button class="btn btn-reset" id="resetBtn">
+                New Game 🔄
+            </button>
+        </div>
+
+        <div class="rules">
+            <h3>📜 How to Play</h3>
+            <ul>
+                <li><strong>Goal:</strong> Don't be the one to pop the LAST bubble!</li>
+                <li>On your turn, select one or more bubbles in <strong>any single row</strong></li>
+                <li>You must pop at least <strong>one bubble</strong> per turn</li>
+                <li>Click "Confirm Pop" to end your turn</li>
+                <li>Players alternate until one bubble remains</li>
+                <li>The player forced to pop the <strong>last bubble loses!</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="coin-flip-overlay" id="coinOverlay">
+        <div class="coin" id="coin">🪙</div>
+    </div>
+
+    <script>
+        // Game State
+        let rows = 4;
+        let cols = 5;
+        let board = [];
+        let currentPlayer = 1;
+        let selectedBubbles = [];
+        let selectedRow = null;
+        let gameOver = false;
+        let scores = { player1: 0, player2: 0 };
+
+        // DOM Elements
+        const boardEl = document.getElementById('board');
+        const messageEl = document.getElementById('message');
+        const playerNameEl = document.getElementById('playerName');
+        const playerDotEl = document.getElementById('playerDot');
+        const turnInfoEl = document.getElementById('turnInfo');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const coinBtn = document.getElementById('coinBtn');
+        const coinOverlay = document.getElementById('coinOverlay');
+        const coinEl = document.getElementById('coin');
+        const rowSelect = document.getElementById('rowSelect');
+        const colSelect = document.getElementById('colSelect');
+        const score1El = document.getElementById('score1');
+        const score2El = document.getElementById('score2');
+
+        // Audio context for pop sound
+        let audioCtx = null;
+
+        function playPopSound() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.1);
+
+            gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + 0.1);
+        }
+
+        function initGame() {
+            rows = parseInt(rowSelect.value);
+            cols = parseInt(colSelect.value);
+            board = [];
+            selectedBubbles = [];
+            selectedRow = null;
+            gameOver = false;
+
+            // Create board state (true = unpopped, false = popped)
+            for (let i = 0; i < rows; i++) {
+                board.push(new Array(cols).fill(true));
+            }
+
+            renderBoard();
+            updateUI();
+            messageEl.className = 'message info';
+            messageEl.textContent = `${getPlayerName(currentPlayer)}, select bubbles in any row!`;
+        }
+
+        function renderBoard() {
+            boardEl.innerHTML = '';
+
+            for (let r = 0; r < rows; r++) {
+                const rowEl = document.createElement('div');
+                rowEl.className = 'row';
+                rowEl.dataset.row = r;
+
+                // Check if this row is locked (has no unpopped bubbles or is not the selected row)
+                const hasUnpopped = board[r].some(b => b);
+                if (selectedRow !== null && selectedRow !== r && hasUnpopped) {
+                    rowEl.classList.add('locked');
+                }
+                if (selectedRow === r) {
+                    rowEl.classList.add('highlight');
+                }
+
+                for (let c = 0; c < cols; c++) {
+                    const bubble = document.createElement('button');
+                    bubble.className = 'bubble';
+                    bubble.dataset.row = r;
+                    bubble.dataset.col = c;
+
+                    if (board[r][c]) {
+                        bubble.classList.add('unpopped');
+
+                        // Check if this bubble is selected
+                        if (selectedBubbles.some(b => b.row === r && b.col === c)) {
+                            bubble.classList.add('selected');
+                        }
+
+                        // Check if this bubble should be disabled
+                        if (selectedRow !== null && selectedRow !== r) {
+                            bubble.classList.add('disabled');
+                        }
+
+                        if (!gameOver) {
+                            bubble.addEventListener('click', () => toggleBubble(r, c));
+                        }
+                    } else {
+                        bubble.classList.add('popped');
+                    }
+
+                    rowEl.appendChild(bubble);
+                }
+
+                boardEl.appendChild(rowEl);
+            }
+        }
+
+        function toggleBubble(row, col) {
+            if (gameOver) return;
+            if (!board[row][col]) return;
+
+            // Check if we can select from this row
+            if (selectedRow !== null && selectedRow !== row) {
+                showTempMessage("You must stay in the same row!", "info");
+                return;
+            }
+
+            const index = selectedBubbles.findIndex(b => b.row === row && b.col === col);
+
+            if (index > -1) {
+                // Deselect
+                selectedBubbles.splice(index, 1);
+                if (selectedBubbles.length === 0) {
+                    selectedRow = null;
+                }
+            } else {
+                // Select
+                selectedBubbles.push({ row, col });
+                selectedRow = row;
+            }
+
+            renderBoard();
+            updateUI();
+        }
+
+        function confirmPop() {
+            if (selectedBubbles.length === 0 || gameOver) return;
+
+            // Pop selected bubbles
+            selectedBubbles.forEach(({ row, col }) => {
+                board[row][col] = false;
+                playPopSound();
+            });
+
+            // Check for game over
+            const remaining = countRemaining();
+
+            if (remaining === 0) {
+                // Current player popped the last bubble - they lose!
+                gameOver = true;
+                const winner = currentPlayer === 1 ? 2 : 1;
+                const loser = currentPlayer;
+
+                if (winner === 1) scores.player1++;
+                else scores.player2++;
+
+                updateScores();
+
+                messageEl.className = 'message winner';
+                messageEl.innerHTML = `🎉 ${getPlayerName(winner)} WINS! 🎉<br><small>${getPlayerName(loser)} popped the last bubble!</small>`;
+                turnInfoEl.textContent = "Game Over!";
+            } else if (remaining === 1) {
+                // Next player will be forced to pop the last one
+                switchPlayer();
+                messageEl.className = 'message loser';
+                messageEl.textContent = `⚠️ Only 1 bubble left! ${getPlayerName(currentPlayer)} must pop it...`;
+            } else {
+                switchPlayer();
+                messageEl.className = 'message info';
+                messageEl.textContent = `${getPlayerName(currentPlayer)}, your turn! ${remaining} bubbles left.`;
+            }
+
+            selectedBubbles = [];
+            selectedRow = null;
+            renderBoard();
+            updateUI();
+        }
+
+        function switchPlayer() {
+            currentPlayer = currentPlayer === 1 ? 2 : 1;
+        }
+
+        function countRemaining() {
+            return board.flat().filter(b => b).length;
+        }
+
+        function getPlayerName(player) {
+            return `Player ${player}`;
+        }
+
+        function updateUI() {
+            playerNameEl.textContent = `${getPlayerName(currentPlayer)}'s Turn`;
+            playerDotEl.className = `player-dot player${currentPlayer}`;
+
+            if (gameOver) {
+                turnInfoEl.textContent = "Game Over!";
+                confirmBtn.disabled = true;
+            } else if (selectedBubbles.length > 0) {
+                turnInfoEl.textContent = `${selectedBubbles.length} bubble(s) selected in Row ${selectedRow + 1}`;
+                confirmBtn.disabled = false;
+            } else {
+                turnInfoEl.textContent = "Select bubbles in any row";
+                confirmBtn.disabled = true;
+            }
+        }
+
+        function updateScores() {
+            score1El.textContent = scores.player1;
+            score2El.textContent = scores.player2;
+        }
+
+        function showTempMessage(text, type) {
+            const oldText = messageEl.textContent;
+            const oldClass = messageEl.className;
+
+            messageEl.className = `message ${type}`;
+            messageEl.textContent = text;
+
+            setTimeout(() => {
+                if (!gameOver) {
+                    messageEl.className = oldClass;
+                    messageEl.textContent = oldText;
+                }
+            }, 1500);
+        }
+
+        function coinToss() {
+            coinOverlay.classList.add('active');
+            coinEl.classList.add('flipping');
+
+            setTimeout(() => {
+                currentPlayer = Math.random() < 0.5 ? 1 : 2;
+                coinEl.textContent = currentPlayer === 1 ? '1️⃣' : '2️⃣';
+
+                setTimeout(() => {
+                    coinOverlay.classList.remove('active');
+                    coinEl.classList.remove('flipping');
+                    coinEl.textContent = '🪙';
+
+                    initGame();
+                    messageEl.className = 'message info';
+                    messageEl.textContent = `🪙 Coin says ${getPlayerName(currentPlayer)} goes first!`;
+                }, 1000);
+            }, 1500);
+        }
+
+        // Event Listeners
+        confirmBtn.addEventListener('click', confirmPop);
+        resetBtn.addEventListener('click', initGame);
+        coinBtn.addEventListener('click', coinToss);
+        rowSelect.addEventListener('change', initGame);
+        colSelect.addEventListener('change', initGame);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !confirmBtn.disabled) {
+                confirmPop();
+            } else if (e.key === 'r' || e.key === 'R') {
+                initGame();
+            }
+        });
+
+        // Initialize
+        initGame();
+    </script>
+</body>
+</html>
