@@ -1,0 +1,22 @@
+# Netlify configuration for the DEXA body-fat scan coming-soon site.
+# The site lives in dexa-scan/ so it can share this repo without
+# touching the game at the repo root (which deploys via GitHub Pages).
+
+[build]
+  publish = "dexa-scan"
+
+# Serve the reservation thank-you page after Netlify Forms submission
+[[redirects]]
+  from = "/thanks"
+  to = "/thanks.html"
+  status = 200
+
+[[redirects]]
+  from = "/learn"
+  to = "/learn.html"
+  status = 200
+
+[[redirects]]
+  from = "/reserve"
+  to = "/reserve.html"
+  status = 200

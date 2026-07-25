@@ -1,0 +1,199 @@
+/* DEXA Atlanta — shared styles */
+:root {
+  --ink: #10222e;
+  --ink-soft: #46606f;
+  --teal: #0e7c86;
+  --teal-dark: #0a5e66;
+  --teal-pale: #e6f4f5;
+  --amber: #f0a441;
+  --paper: #fbfcfd;
+  --card: #ffffff;
+  --line: #dde7ec;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(16, 34, 46, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+header.site {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(251, 252, 253, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+header.site .bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+}
+.brand {
+  font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none;
+}
+.brand span { color: var(--teal); }
+nav.main { display: flex; align-items: center; gap: 22px; }
+nav.main a {
+  color: var(--ink-soft); text-decoration: none; font-size: 0.95rem; font-weight: 600;
+}
+nav.main a:hover { color: var(--teal-dark); }
+nav.main a.cta {
+  background: var(--teal); color: #fff; padding: 9px 18px; border-radius: 999px;
+}
+nav.main a.cta:hover { background: var(--teal-dark); color: #fff; }
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(1000px 420px at 85% -10%, rgba(14, 124, 134, 0.14), transparent 60%),
+    radial-gradient(700px 360px at 0% 110%, rgba(240, 164, 65, 0.10), transparent 60%);
+  padding: 72px 0 64px;
+}
+.badge {
+  display: inline-block;
+  background: var(--teal-pale); color: var(--teal-dark);
+  border: 1px solid rgba(14, 124, 134, 0.25);
+  font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.12; letter-spacing: -0.02em; font-weight: 800;
+  max-width: 640px;
+}
+.hero p.lead {
+  margin-top: 18px; font-size: 1.15rem; color: var(--ink-soft); max-width: 560px;
+}
+.hero .actions { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  padding: 13px 26px; border-radius: 999px; font-size: 1rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--teal); color: #fff; box-shadow: 0 6px 18px rgba(14, 124, 134, 0.35); }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-ghost { border: 2px solid var(--line); color: var(--ink); background: var(--card); }
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal-dark); }
+
+.hero .price-note { margin-top: 16px; font-size: 0.92rem; color: var(--ink-soft); }
+.hero .price-note strong { color: var(--teal-dark); }
+
+/* Sections */
+section.block { padding: 58px 0; }
+section.block.alt { background: #f2f7f8; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kicker {
+  color: var(--teal); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; font-size: 0.8rem; margin-bottom: 8px;
+}
+section.block h2 { font-size: 1.75rem; letter-spacing: -0.01em; margin-bottom: 12px; }
+section.block > .wrap > p.sub { color: var(--ink-soft); max-width: 640px; margin-bottom: 30px; }
+
+.grid { display: grid; gap: 20px; }
+.grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; box-shadow: var(--shadow);
+}
+.card .icon { font-size: 1.6rem; margin-bottom: 10px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: var(--ink-soft); font-size: 0.95rem; }
+
+/* Stats strip */
+.stats { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 34px; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 22px; min-width: 150px;
+}
+.stat .n { font-size: 1.5rem; font-weight: 800; color: var(--teal-dark); }
+.stat .l { font-size: 0.82rem; color: var(--ink-soft); }
+
+/* Pricing table */
+table.compare {
+  width: 100%; border-collapse: collapse; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); font-size: 0.97rem;
+}
+table.compare th, table.compare td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+table.compare th { background: #f2f7f8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+table.compare tr:last-child td { border-bottom: none; }
+table.compare tr.us { background: var(--teal-pale); font-weight: 700; }
+table.compare td.price { font-weight: 700; white-space: nowrap; }
+.table-scroll { overflow-x: auto; }
+.footnote { font-size: 0.82rem; color: var(--ink-soft); margin-top: 12px; }
+
+/* Price cards */
+.price-cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 38px; }
+.price-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 30px; box-shadow: var(--shadow); position: relative;
+}
+.price-card.featured { border: 2px solid var(--teal); }
+.price-card .tag {
+  position: absolute; top: -13px; left: 24px;
+  background: var(--amber); color: #4a2f00; font-size: 0.75rem; font-weight: 800;
+  padding: 4px 12px; border-radius: 999px; letter-spacing: 0.04em;
+}
+.price-card .amount { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; }
+.price-card .amount small { font-size: 1rem; color: var(--ink-soft); font-weight: 600; }
+.price-card ul { margin: 16px 0 22px; padding-left: 20px; color: var(--ink-soft); font-size: 0.95rem; }
+.price-card ul li { margin-bottom: 6px; }
+
+/* FAQ */
+details.faq {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 22px; margin-bottom: 12px;
+}
+details.faq summary { font-weight: 700; cursor: pointer; }
+details.faq p { margin-top: 10px; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* Forms */
+form.reserve { max-width: 620px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; }
+.field .hint { font-weight: 400; color: var(--ink-soft); font-size: 0.85rem; }
+.field input[type="text"], .field input[type="email"], .field input[type="tel"],
+.field select, .field textarea {
+  width: 100%; padding: 12px 14px; font-size: 1rem; font-family: inherit;
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.15);
+}
+.checks label { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 0.95rem; margin-bottom: 8px; }
+.checks input { width: 17px; height: 17px; accent-color: var(--teal); }
+button.btn { border: none; cursor: pointer; font-family: inherit; }
+
+.notice {
+  background: var(--teal-pale); border: 1px solid rgba(14, 124, 134, 0.25);
+  border-radius: var(--radius); padding: 16px 20px; font-size: 0.93rem; color: var(--teal-dark);
+  margin-bottom: 28px;
+}
+
+/* Footer */
+footer.site {
+  border-top: 1px solid var(--line); padding: 36px 0 44px; margin-top: 30px;
+  color: var(--ink-soft); font-size: 0.85rem;
+}
+footer.site .cols { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer.site a { color: var(--teal-dark); }
+.disclaimer { max-width: 720px; margin-top: 14px; font-size: 0.78rem; }
+
+@media (max-width: 640px) {
+  nav.main a:not(.cta) { display: none; }
+  .hero { padding: 52px 0 46px; }
+}
