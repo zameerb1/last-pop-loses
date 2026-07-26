@@ -1,4 +1,4 @@
-# DEXA·Atlanta — Coming Soon Site
+# DEXA·Trivandrum — Coming Soon Site
 
 Static coming-soon site for a whole-body DEXA body-fat scan service, offered as
 part of a physician-led care plan. Lives in `dexa-scan/` so it can share this
@@ -10,17 +10,18 @@ repository without touching the game at the repo root.
 |---|---|
 | `index.html` | Coming-soon landing: what the scan is, pricing (market-matched), FAQ |
 | `learn.html` | Deep-dive one-pager: how DEXA works, report contents, safety, who it's for |
-| `reserve.html` | Waitlist registration — reserves a founding-price ($75) spot for the first scan days |
+| `reserve.html` | Waitlist registration — reserves a founding-price (₹1,999) spot for the first scan days |
 | `thanks.html` | Post-submission confirmation |
 
-## Pricing (researched July 2026, Atlanta market)
+## Pricing (researched July 2026, Thiruvananthapuram / India market)
 
-- DexaFit Atlanta (Chamblee): **$99**/scan
-- Live Lean Rx Atlanta (Sandy Springs): **$75**/scan, $60 on flash sales
-- Hospital-based DEXA: $150–$400
-- National wellness-clinic range: ~$40–$200 (e.g., BodySpec from $45 in its cities)
+- Aarthi Scans & Labs (Trivandrum): **₹2,750** whole-body DEXA
+- Body Insight (metro cities): **₹2,999** body-composition scan
+- HOD whole-body fat analysis (metros): **₹3,999**
+- Typical Indian DEXA range across cities: **₹1,800–₹3,500**
 
-Site prices: **$99 standard**, **$75 founding price** for waitlist reservations.
+Site prices: **₹2,750 standard** (matches Aarthi's local rate), **₹1,999 founding
+price** for waitlist reservations (matches the low end of the national range).
 
 ## Deploying to Netlify
 
