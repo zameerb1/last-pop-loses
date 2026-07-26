@@ -1,224 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DEXA Body Fat Scan — Coming Soon to Thiruvananthapuram</title>
-  <meta name="description" content="Whole-body DEXA body composition scanning, physician-supervised and integrated into your care plan. Coming soon to Thiruvananthapuram. Reserve your founding-price scan.">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩻</text></svg>">
-  <!--
-    ANALYTICS: pick one and paste its snippet below before launch.
-    Option A (zero code): enable Netlify Analytics on the site dashboard — server-side,
-      no script needed, counts every visitor even with ad blockers.
-    Option B: Google Analytics 4 — paste the gtag.js snippet here.
-    Option C: GoatCounter/Plausible — paste their one-line script here.
-  -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KayaDexa — Whole-Body DEXA Body Composition Scan | Coming Soon to Thiruvananthapuram</title>
+<meta name="description" content="Trivandrum's first dedicated whole-body DEXA body composition scan. Precise body fat %, visceral fat, muscle mass and bone density in one 10-minute scan. Join the waitlist to reserve a founding slot.">
+<meta property="og:title" content="KayaDexa — Whole-Body DEXA Scan, Coming Soon to Thiruvananthapuram">
+<meta property="og:description" content="Know your body fat, visceral fat, muscle and bone health with gold-standard DEXA. Reserve your founding slot.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "KayaDexa",
+  "description": "Whole-body DEXA body composition scanning service in Thiruvananthapuram, Kerala",
+  "address": {"@type": "PostalAddress", "addressLocality": "Thiruvananthapuram", "addressRegion": "Kerala", "addressCountry": "IN"}
+}
+</script>
+<style>
+  :root{
+    --ink:#12312b; --ink-soft:#3d5a52; --bg:#f7f5ef; --card:#ffffff;
+    --teal:#0e6f5c; --teal-deep:#0a4f42; --gold:#c8973a; --gold-soft:#f3e7d0;
+    --line:#e3ded2; --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(247,245,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:var(--teal-deep);text-decoration:none}
+  .logo span{color:var(--gold)}
+  .nav a.cta{background:var(--teal);color:#fff;padding:9px 18px;border-radius:99px;text-decoration:none;font-weight:600;font-size:.92rem}
+  .hero{padding:64px 0 48px;text-align:center}
+  .badge{display:inline-block;background:var(--gold-soft);color:#8a6420;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:99px;margin-bottom:22px}
+  h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.15;letter-spacing:-.02em;max-width:760px;margin:0 auto 18px}
+  h1 em{font-style:normal;color:var(--teal)}
+  .sub{font-size:1.12rem;color:var(--ink-soft);max-width:620px;margin:0 auto 30px}
+  .btn{display:inline-block;background:var(--teal);color:#fff;padding:15px 34px;border-radius:99px;text-decoration:none;font-weight:700;font-size:1.05rem;box-shadow:0 6px 18px rgba(14,111,92,.25);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .hero-note{margin-top:14px;font-size:.9rem;color:var(--ink-soft)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:46px 0 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 14px}
+  .stat b{display:block;font-size:1.35rem;color:var(--teal-deep)}
+  .stat small{color:var(--ink-soft)}
+  section{padding:56px 0}
+  h2{font-size:clamp(1.5rem,3.5vw,2.1rem);letter-spacing:-.01em;margin-bottom:10px}
+  .lead{color:var(--ink-soft);max-width:640px;margin-bottom:32px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card .ico{font-size:1.6rem;margin-bottom:10px}
+  .card h3{font-size:1.05rem;margin-bottom:6px}
+  .card p{font-size:.93rem;color:var(--ink-soft)}
+  .why{background:#eef2ec;border-radius:24px;padding:40px 28px}
+  .why table{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--card);border-radius:12px;overflow:hidden}
+  .why th,.why td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  .why th{background:var(--teal-deep);color:#fff;font-weight:600}
+  .why tr:last-child td{border-bottom:none}
+  .tick{color:var(--teal);font-weight:700}
+  .cross{color:#b0543f;font-weight:700}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;align-items:stretch}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative;display:flex;flex-direction:column}
+  .price.feat{border:2px solid var(--teal);box-shadow:0 10px 30px rgba(14,111,92,.12)}
+  .price .tag{position:absolute;top:-13px;left:24px;background:var(--gold);color:#fff;font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:99px;letter-spacing:.05em}
+  .price h3{font-size:1.05rem;color:var(--ink-soft);font-weight:600}
+  .price .amt{font-size:2.3rem;font-weight:800;color:var(--teal-deep);margin:6px 0 2px}
+  .price .per{font-size:.85rem;color:var(--ink-soft);margin-bottom:14px}
+  .price ul{list-style:none;font-size:.92rem;color:var(--ink-soft);margin-bottom:8px}
+  .price li{padding:5px 0 5px 24px;position:relative}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+  .price-note{margin-top:18px;font-size:.88rem;color:var(--ink-soft)}
+  .register{background:linear-gradient(160deg,var(--teal-deep),var(--teal));border-radius:24px;padding:48px 28px;color:#fff}
+  .register h2,.register .lead{color:#fff}
+  .register .lead{opacity:.9;max-width:560px}
+  form{max-width:560px;display:grid;gap:14px}
+  label{font-size:.88rem;font-weight:600;display:block;margin-bottom:5px}
+  input,select{width:100%;padding:13px 14px;border-radius:10px;border:none;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+  .submit{background:var(--gold);color:#fff;border:none;padding:15px;border-radius:99px;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:6px;transition:transform .15s}
+  .submit:hover{transform:translateY(-2px)}
+  .form-note{font-size:.85rem;opacity:.85}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{font-weight:600;cursor:pointer}
+  .faq p{margin-top:10px;font-size:.94rem;color:var(--ink-soft)}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:.85rem;color:var(--ink-soft)}
+  footer .disc{max-width:760px;margin-top:10px}
+  @media(max-width:600px){.hero{padding:44px 0 36px}section{padding:42px 0}}
+</style>
 </head>
 <body>
 
-<header class="site">
-  <div class="wrap bar">
-    <a class="brand" href="index.html">DEXA<span>·</span>Trivandrum</a>
-    <nav class="main">
-      <a href="learn.html">About the Scan</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a class="cta" href="reserve.html">Reserve a Spot</a>
-    </nav>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Kaya<span>Dexa</span></a>
+    <a class="cta" href="#register">Reserve a slot</a>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <span class="badge">Coming Soon · Thiruvananthapuram</span>
-    <h1>Know exactly what your body is made of.</h1>
-    <p class="lead">
-      Whole-body DEXA scanning measures your body fat, lean muscle, and bone —
-      region by region, with clinical-grade precision. Physician-supervised and
-      built into a personalized care plan, not just a printout.
-    </p>
-    <div class="actions">
-      <a class="btn btn-primary" href="reserve.html">Reserve your founding-price scan</a>
-      <a class="btn btn-ghost" href="learn.html">How DEXA works</a>
-    </div>
-    <p class="price-note">
-      Join the waitlist now and lock in the founding price of <strong>₹1,999</strong>
-      (regular ₹2,750) — waitlist members get first access to opening-week appointments.
-    </p>
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge">Coming soon · Thiruvananthapuram</div>
+    <h1>Know exactly what your body is made of — with a <em>whole-body DEXA scan</em></h1>
+    <p class="sub">Trivandrum's first dedicated DEXA body composition service. One quick, low-dose scan measures your body fat, visceral fat, muscle mass and bone health — the gold standard used by clinicians and elite athletes worldwide.</p>
+    <a class="btn" href="#register">Join the waitlist — it's free</a>
+    <div class="hero-note">The first 50 launch slots are reserved exclusively for the waitlist.</div>
 
     <div class="stats">
-      <div class="stat"><div class="n">~10 min</div><div class="l">Scan time</div></div>
-      <div class="stat"><div class="n">±1–2%</div><div class="l">Body-fat precision</div></div>
-      <div class="stat"><div class="n">Very low dose</div><div class="l">A fraction of a chest X-ray</div></div>
-      <div class="stat"><div class="n">Doctor-reviewed</div><div class="l">Results in your care plan</div></div>
+      <div class="stat"><b>~10 min</b><small>Total scan time</small></div>
+      <div class="stat"><b>Gold standard</b><small>Clinical-grade accuracy</small></div>
+      <div class="stat"><b>Very low dose</b><small>Less radiation than a short flight</small></div>
+      <div class="stat"><b>Same day</b><small>Detailed report + review</small></div>
     </div>
   </div>
-</section>
 
-<section class="block" id="what">
-  <div class="wrap">
-    <p class="kicker">What you get</p>
-    <h2>One scan. A complete map of your body composition.</h2>
-    <p class="sub">
-      DEXA (dual-energy X-ray absorptiometry) is the reference standard that research
-      labs and sports-science programs use to measure body composition.
-    </p>
-    <div class="grid cols-3">
-      <div class="card">
-        <div class="icon">📊</div>
-        <h3>Total &amp; regional body fat</h3>
-        <p>Your true body-fat percentage — broken down by trunk, arms, and legs, so you can see where change is actually happening.</p>
-      </div>
-      <div class="card">
-        <div class="icon">💪</div>
-        <h3>Lean muscle mass by region</h3>
-        <p>Track muscle gain (or loss) precisely — including side-to-side imbalances that scales and calipers can't see.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🫀</div>
-        <h3>Visceral fat (VAT)</h3>
-        <p>The deep abdominal fat most strongly linked to metabolic and cardiovascular risk, quantified in grams — not guessed.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🦴</div>
-        <h3>Bone density baseline</h3>
-        <p>A whole-body bone mineral density reading comes with every scan — an early look at bone health worth tracking over time.</p>
-      </div>
-      <div class="card">
-        <div class="icon">📈</div>
-        <h3>Progress tracking</h3>
-        <p>Repeat scans overlay your history, so a training block or nutrition change shows up as real data, not scale noise.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🩺</div>
-        <h3>Physician review &amp; care plan</h3>
-        <p>Your results are reviewed by a physician and translated into concrete next steps for nutrition, training, and metabolic health.</p>
-      </div>
+  <section id="learn">
+    <h2>What one scan tells you</h2>
+    <p class="lead">A bathroom scale gives you one number. A DEXA (dual-energy X-ray absorptiometry) scan gives you a precise map of your entire body, region by region.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🧈</div><h3>Body fat % &amp; distribution</h3><p>Your true body fat percentage — and exactly where it sits: trunk, arms, legs, android vs gynoid pattern.</p></div>
+      <div class="card"><div class="ico">❤️</div><h3>Visceral fat</h3><p>The hidden fat around your organs linked to diabetes and heart disease — invisible in the mirror, clear on DEXA.</p></div>
+      <div class="card"><div class="ico">💪</div><h3>Lean muscle mass</h3><p>Muscle mass in each limb, so you can track real gains, spot imbalances, and catch age-related muscle loss early.</p></div>
+      <div class="card"><div class="ico">🦴</div><h3>Bone density</h3><p>Bone mineral density screening in the same scan — an early look at osteoporosis risk.</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="block alt" id="pricing">
-  <div class="wrap">
-    <p class="kicker">Pricing</p>
-    <h2>Priced to match the market. Reviewed like a medical visit.</h2>
-    <p class="sub">
-      We benchmarked DEXA providers in Thiruvananthapuram and across India's metros and
-      priced our scan to match — then added what the others don't include: physician
-      review and care-plan integration.
-    </p>
-
-    <div class="price-cards">
-      <div class="price-card featured">
-        <span class="tag">Founding price — waitlist only</span>
-        <h3>First scan</h3>
-        <div class="amount">₹1,999 <small>/ scan</small></div>
-        <ul>
-          <li>Whole-body DEXA scan (~10 minutes)</li>
-          <li>Full body-composition report</li>
-          <li>Physician review of your results</li>
-          <li>First access to opening-week slots</li>
-        </ul>
-        <a class="btn btn-primary" href="reserve.html">Reserve at ₹1,999</a>
-      </div>
-      <div class="price-card">
-        <h3>Standard scan</h3>
-        <div class="amount">₹2,750 <small>/ scan</small></div>
-        <ul>
-          <li>Whole-body DEXA scan (~10 minutes)</li>
-          <li>Full body-composition report</li>
-          <li>Physician review of your results</li>
-          <li>Book after public opening</li>
-        </ul>
-        <a class="btn btn-ghost" href="reserve.html">Join the waitlist</a>
-      </div>
-    </div>
-
-    <div class="table-scroll">
-      <table class="compare">
-        <thead>
-          <tr><th>Provider</th><th>Single scan</th><th>Physician review</th><th>Care-plan integration</th></tr>
-        </thead>
-        <tbody>
-          <tr class="us"><td>DEXA·Trivandrum (us)</td><td class="price">₹1,999 founding / ₹2,750</td><td>✔ Included</td><td>✔ Included</td></tr>
-          <tr><td>Aarthi Scans &amp; Labs (Trivandrum)</td><td class="price">₹2,750</td><td>—</td><td>—</td></tr>
-          <tr><td>Body Insight (metro cities)</td><td class="price">₹2,999</td><td>—</td><td>—</td></tr>
-          <tr><td>HOD whole-body fat analysis (metros)</td><td class="price">₹3,999</td><td>—</td><td>—</td></tr>
-          <tr><td>Typical Indian DEXA range</td><td class="price">₹1,800–₹3,500</td><td>Varies</td><td>—</td></tr>
-        </tbody>
+  <section>
+    <div class="why">
+      <h2>Why DEXA, and not a smart scale?</h2>
+      <p class="lead">Gym scales and body-fat analyzers estimate from an electrical signal that changes with hydration, food and time of day. DEXA measures your tissue directly.</p>
+      <table>
+        <tr><th></th><th>DEXA scan</th><th>Smart scale / BIA</th></tr>
+        <tr><td>Accuracy</td><td class="tick">Clinical gold standard</td><td class="cross">±5–8% swings</td></tr>
+        <tr><td>Visceral fat</td><td class="tick">Measured</td><td class="cross">Estimated</td></tr>
+        <tr><td>Region-by-region detail</td><td class="tick">Yes — arms, legs, trunk</td><td class="cross">No</td></tr>
+        <tr><td>Bone health</td><td class="tick">Included</td><td class="cross">Not possible</td></tr>
       </table>
     </div>
-    <p class="footnote">Competitor prices are publicly published rates as of July 2026 and may change. Card and UPI payments accepted.</p>
-  </div>
-</section>
+  </section>
 
-<section class="block" id="careplan">
-  <div class="wrap">
-    <p class="kicker">Why here</p>
-    <h2>A scan is data. A care plan is what changes.</h2>
-    <div class="grid cols-2">
-      <div class="card">
-        <h3>Most DEXA providers hand you a PDF.</h3>
-        <p>You get numbers — body fat %, lean mass, VAT — and you're left to interpret them alone or with a trainer.</p>
+  <section id="pricing">
+    <h2>Simple, transparent pricing</h2>
+    <p class="lead">Matched to what leading body-composition DEXA services charge in Bengaluru, Chennai and Hyderabad — with no travel to another city.</p>
+    <div class="price-grid">
+      <div class="price">
+        <h3>Single scan</h3>
+        <div class="amt">₹2,999</div>
+        <div class="per">per whole-body scan</div>
+        <ul>
+          <li>Full body composition report (PDF)</li>
+          <li>Body fat %, visceral fat, muscle &amp; bone</li>
+          <li>Doctor-guided review of your results</li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>We build the numbers into your medicine.</h3>
-        <p>Your scan is reviewed by a physician and connected to your goals: fat loss, muscle preservation on GLP-1 medications, metabolic health, healthy aging, or athletic performance. Repeat scans then verify the plan is working.</p>
+      <div class="price feat">
+        <div class="tag">FOUNDING OFFER</div>
+        <h3>Waitlist member — first scan</h3>
+        <div class="amt">₹2,499</div>
+        <div class="per">launch price, waitlist only</div>
+        <ul>
+          <li>Everything in the single scan</li>
+          <li>Priority booking — first 50 slots</li>
+          <li>Price locked for your first year</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3>Progress pack</h3>
+        <div class="amt">₹7,499</div>
+        <div class="per">3 scans · track your change</div>
+        <ul>
+          <li>Baseline + 2 follow-up scans</li>
+          <li>Side-by-side progress comparison</li>
+          <li>Ideal for fitness &amp; weight-loss plans</li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
+    <p class="price-note">For comparison: equivalent whole-body composition DEXA scans cost ₹2,500–₹4,000 in Bengaluru and Chennai, and ₹3,999 in Delhi NCR.</p>
+  </section>
 
-<section class="block alt" id="faq">
-  <div class="wrap">
-    <p class="kicker">FAQ</p>
+  <section id="register">
+    <div class="register">
+      <h2>Reserve your founding slot</h2>
+      <p class="lead">Be among the first in Thiruvananthapuram. Join the waitlist and we'll contact you on WhatsApp to book your scan before public opening — no payment now.</p>
+      <form name="waitlist" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="waitlist">
+        <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <div>
+          <label for="name">Full name *</label>
+          <input id="name" name="name" type="text" required placeholder="Your name">
+        </div>
+        <div>
+          <label for="phone">Mobile / WhatsApp number *</label>
+          <input id="phone" name="phone" type="tel" required placeholder="+91 ...">
+        </div>
+        <div>
+          <label for="email">Email (optional)</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="interest">I'm most interested in</label>
+          <select id="interest" name="interest">
+            <option>General health check</option>
+            <option>Weight loss tracking</option>
+            <option>Fitness / muscle gain</option>
+            <option>Bone health / osteoporosis</option>
+            <option>Doctor recommended</option>
+          </select>
+        </div>
+        <button class="submit" type="submit">Reserve my slot →</button>
+        <p class="form-note">We'll only contact you about your booking. No spam, ever.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq">
     <h2>Common questions</h2>
-    <details class="faq">
-      <summary>Is a DEXA scan safe?</summary>
-      <p>Yes. A whole-body composition scan uses a very low X-ray dose — a small fraction of a standard chest X-ray, comparable to a few hours of natural background radiation. As a precaution, DEXA is not performed during pregnancy.</p>
-    </details>
-    <details class="faq">
-      <summary>How do I prepare?</summary>
-      <p>Wear light athletic clothing with no metal (zippers, underwire, jewelry). Arrive normally hydrated and avoid a large meal right before. The scan itself takes about 6–10 minutes; you simply lie still on an open, padded table.</p>
-    </details>
-    <details class="faq">
-      <summary>How is DEXA better than a smart scale or InBody?</summary>
-      <p>Bioimpedance devices estimate composition from an electrical signal and swing with hydration, food, and time of day. DEXA measures fat, lean, and bone directly, region by region, with roughly ±1–2% precision — which is why research studies use it as the reference method.</p>
-    </details>
-    <details class="faq">
-      <summary>Does insurance cover it?</summary>
-      <p>Body-composition scans are a wellness service and are typically self-pay in India — health insurance does not usually cover them. Card and UPI payments are accepted. If your doctor orders a bone-density DEXA for a medical indication, that is a separate diagnostic study.</p>
-    </details>
-    <details class="faq">
-      <summary>What does joining the waitlist commit me to?</summary>
-      <p>Nothing — no payment is collected now. Reserving locks in the ₹1,999 founding price and gets you first pick of appointment times when our first scan days open. We'll email you to confirm before anything is scheduled.</p>
-    </details>
-  </div>
-</section>
+    <details><summary>Is a DEXA scan safe?</summary><p>Yes. A whole-body DEXA scan uses a very low X-ray dose — a fraction of a standard chest X-ray and comparable to a day or two of natural background radiation. As a precaution, DEXA is not performed during pregnancy.</p></details>
+    <details><summary>How do I prepare?</summary><p>Very little. Wear light clothing without metal (zips, hooks, jewellery), avoid a heavy meal right before, and that's it. The scan itself takes about 10 minutes lying still on an open table — nothing encloses you.</p></details>
+    <details><summary>How is this different from the DEXA test my doctor ordered for bones?</summary><p>Standard DEXA in Trivandrum today is used for bone density (osteoporosis) only. KayaDexa uses whole-body DEXA to additionally measure body fat, visceral fat and muscle mass region by region — with a report built for tracking your health and fitness.</p></details>
+    <details><summary>When are you opening?</summary><p>We're finalizing our facility now. Waitlist members will be the first to know and the first 50 slots are reserved for them at the founding price of ₹2,499.</p></details>
+    <details><summary>Does joining the waitlist cost anything?</summary><p>No — it's free and there's no obligation. It simply reserves your priority slot and locks the founding price.</p></details>
+  </section>
 
-<section class="block" id="reserve-cta">
-  <div class="wrap" style="text-align:center;">
-    <h2>Opening soon. Founding spots are limited.</h2>
-    <p class="sub" style="margin: 12px auto 26px;">Be first in line for our opening scan days — and keep the ₹1,999 founding price.</p>
-    <a class="btn btn-primary" href="reserve.html">Reserve your spot</a>
-  </div>
-</section>
+</div>
+</main>
 
-<footer class="site">
+<footer>
   <div class="wrap">
-    <div class="cols">
-      <div><strong>DEXA·Trivandrum</strong> — whole-body composition scanning, coming soon.</div>
-      <div><a href="learn.html">About the scan</a> · <a href="reserve.html">Reserve</a></div>
-    </div>
-    <p class="disclaimer">
-      This page is for general information and is not medical advice. DEXA body-composition
-      scanning is a screening and tracking tool; it does not replace evaluation by your own
-      physician. Individual results and recommendations are provided as part of a supervised
-      care plan. © 2026 DEXA·Trivandrum.
-    </p>
+    <div><strong>KayaDexa</strong> · Thiruvananthapuram, Kerala</div>
+    <p class="disc">KayaDexa provides body composition screening for health and fitness purposes. A DEXA scan is not a substitute for medical diagnosis or treatment; please consult your physician about your results. DEXA scans are not performed during pregnancy. © 2026 KayaDexa.</p>
   </div>
 </footer>
+
+<!-- Analytics: GoatCounter (free). After claiming the site code at goatcounter.com, this starts counting automatically. -->
+<script data-goatcounter="https://kayadexa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 </body>
 </html>

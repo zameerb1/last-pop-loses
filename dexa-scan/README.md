@@ -1,67 +1,60 @@
-# DEXA·Trivandrum — Coming Soon Site
+# KayaDexa — Coming Soon Site
 
-Static coming-soon site for a whole-body DEXA body-fat scan service, offered as
-part of a physician-led care plan. Lives in `dexa-scan/` so it can share this
-repository without touching the game at the repo root.
+Coming-soon site for **KayaDexa**, a whole-body DEXA body-composition scanning
+service in Thiruvananthapuram, Kerala. Lives in `dexa-scan/` so it can share
+this repository without touching the game at the repo root.
+
+**Live:** https://kayadexa.netlify.app (custom domain: mybodymap.in, pending
+registration — see below).
 
 ## Pages
 
 | File | Purpose |
 |---|---|
-| `index.html` | Coming-soon landing: what the scan is, pricing (market-matched), FAQ |
-| `learn.html` | Deep-dive one-pager: how DEXA works, report contents, safety, who it's for |
-| `reserve.html` | Waitlist registration — reserves a founding-price (₹1,999) spot for the first scan days |
+| `index.html` | Single-page site: hero, what the scan measures, DEXA vs smart scales, pricing, waitlist form, FAQ |
 | `thanks.html` | Post-submission confirmation |
 
-## Pricing (researched July 2026, Thiruvananthapuram / India market)
+## Pricing shown on the site
 
-- Aarthi Scans & Labs (Trivandrum): **₹2,750** whole-body DEXA
-- Body Insight (metro cities): **₹2,999** body-composition scan
-- HOD whole-body fat analysis (metros): **₹3,999**
-- Typical Indian DEXA range across cities: **₹1,800–₹3,500**
+- Single scan: **₹2,999**
+- Founding offer (waitlist, first 50 slots): **₹2,499**, price locked one year
+- Progress pack (3 scans): **₹7,499**
 
-Site prices: **₹2,750 standard** (matches Aarthi's local rate), **₹1,999 founding
-price** for waitlist reservations (matches the low end of the national range).
-
-## Deploying to Netlify
-
-The repo root `netlify.toml` sets `publish = "dexa-scan"`, so the DEXA site is
-served at the site root.
-
-**Option A — connect the repo (recommended, ~2 minutes):**
-1. app.netlify.com → *Add new site* → *Import an existing project* → GitHub →
-   pick `zameerb1/last-pop-loses`.
-2. Choose the deploy branch. Netlify reads `netlify.toml` automatically
-   (no build command needed — it's a static site).
-3. Deploy. Then set a nicer name under *Site configuration → Change site name*
-   (e.g., `dexa-atlanta.netlify.app`).
-
-**Option B — CLI with a personal access token:**
-1. Create a token at app.netlify.com → User settings → Applications →
-   *New access token*.
-2. `npx netlify-cli deploy --dir dexa-scan --prod --auth <TOKEN> --site <SITE_ID>`
-   (or `npx netlify-cli sites:create` first).
+Market reference (researched July 2026): Aarthi Scans Trivandrum ₹2,750
+(bone-focused DEXA), metro body-composition services ₹2,500–₹4,000
+(Bengaluru/Chennai), ₹3,999 in Delhi NCR; typical Indian DEXA range
+₹1,800–₹3,500.
 
 ## Waitlist form (Netlify Forms)
 
-The reservation form uses **Netlify Forms** — no backend needed. After the first
-deploy, submissions appear under *Forms → dexa-waitlist* in the Netlify
-dashboard (100 free submissions/month on the free tier).
+The form (`waitlist`) posts to Netlify Forms — no backend. Submissions appear
+under *Forms* in the Netlify dashboard; an email notification to the site owner
+fires on every submission. Free tier: 100 submissions/month.
 
-Recommended: *Forms → Form notifications → Add notification → Email* so each
-registration is emailed to you instantly.
+## Analytics (GoatCounter)
 
-## Analytics
+The pages include a GoatCounter snippet pointing at
+`kayadexa.goatcounter.com`. To activate it, create a free account at
+goatcounter.com and claim the site code `kayadexa` — counting starts
+automatically once claimed. Netlify Analytics ($9/mo, server-side) remains an
+alternative that needs no code.
 
-Pick one:
+## Custom domain: mybodymap.in
 
-- **Netlify Analytics** (easiest, $9/mo): enable on the site dashboard.
-  Server-side — no code changes, immune to ad blockers, shows pageviews,
-  visitors, and top pages.
-- **Google Analytics 4** (free): create a GA4 property, paste the gtag.js
-  snippet into the `<head>` of each page (a placeholder comment marks the spot
-  in `index.html`).
-- **GoatCounter / Plausible** (privacy-friendly): one-line script, same spot.
+Neither Netlify nor Vercel registers `.in` domains, so buy it at any Indian
+registrar (GoDaddy, BigRock, Hostinger, Namecheap — typically ₹500–₹900/year).
+The Netlify side is already configured; after purchase, at the registrar set
+the domain's **nameservers** to the Netlify DNS nameservers listed on the
+site's *Domain management* page (or run
+`netlify api getDnsZones` to see them). HTTPS provisions automatically once
+DNS propagates.
 
-Netlify Forms itself gives you the conversion number (visitors → registrations)
-regardless of which analytics you choose.
+## Deploying
+
+The repo root `netlify.toml` publishes `dexa-scan/`. Deploy with:
+
+```
+netlify deploy --prod --no-build --dir dexa-scan
+```
+
+(The site is linked to the `kayadexa` Netlify site in "drsameerb's team".)
